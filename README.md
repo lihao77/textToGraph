@@ -88,13 +88,13 @@ After configuration, restart the Neo4j service.
 
 ```bash
 # Clone llmjson module
-git clone https://github.com/lihao77/llmjson.git
+download from https://anonymous.4open.science/r/llmjson-5B6F
 cd llmjson
 pip install -e .
 cd ..
 
 # Clone json2graph-for-review module
-git clone https://github.com/lihao77/json2graph-for-review.git
+download from https://anonymous.4open.science/r/json2graph-for-review-BC01
 cd json2graph-for-review
 pip install -e .
 cd ..
