@@ -1,0 +1,32 @@
+# GitHub cloned directories
+llmjson/
+json2graph-for-review/
+
+# Configuration files with sensitive data
+config.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data and cache files
+*.cache

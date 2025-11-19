@@ -1,0 +1,23 @@
+{
+  "llm": {
+    "api_key": "your-api-key-here",
+    "base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-reasoner",
+    "temperature": 1,
+    "max_tokens": 65536,
+    "timeout": 60,
+    "max_retries": 3,
+    "retry_delay": 1.0,
+    "stream": true,
+    "force_json": false,
+    "extra_body": {
+      "enable_thinking": true
+    }
+  },
+  "processing": {
+    "chunk_size": 1000,
+    "chunk_overlap": 200,
+    "max_workers": 10,
+    "enable_parallel": true
+  }
+}
