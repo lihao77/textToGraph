@@ -1,5 +1,7 @@
 # textToGraph - 灾害知识图谱处理管道
 
+中文文档 | [English](README.md)
+
 ## 项目简介
 
 textToGraph 是一个专为洪涝灾害领域设计的知识图谱构建系统。该项目利用大语言模型（LLM）从灾害文档中精确提取实体、状态和关系，并将结构化数据存储到 Neo4j 图数据库中，实现灾害演化过程的可视化和分析。
@@ -48,7 +50,41 @@ git clone https://github.com/lihao77/textToGraph.git
 cd textToGraph
 ```
 
-### 2. 克隆并安装依赖子模块
+### 2. 安装 Neo4j 数据库
+
+#### 安装 Neo4j
+
+从 [Neo4j 下载中心](https://neo4j.com/download/) 下载并安装 Neo4j 社区版或企业版。
+
+**推荐版本**: Neo4j 4.x 或 5.x
+
+#### 安装必需插件
+
+本项目需要以下 Neo4j 插件：
+
+1. **APOC (Awesome Procedures on Cypher)**
+   - 为 Neo4j 提供扩展的过程和函数
+   - 下载地址：[APOC Releases](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases)
+   - 安装方法：将 `apoc-*.jar` 文件放入 Neo4j 安装目录的 `plugins/` 文件夹
+
+2. **Neo4j Spatial**
+   - 为地理信息提供空间数据支持
+   - 下载地址：[Neo4j Spatial Releases](https://github.com/neo4j-contrib/spatial/releases)
+   - 安装方法：将 `neo4j-spatial-*.jar` 文件放入 Neo4j 安装目录的 `plugins/` 文件夹
+
+#### 配置 Neo4j
+
+编辑 `neo4j.conf` 文件以启用 APOC 和 Spatial：
+
+```
+# 取消注释以允许 APOC 和 Spatial 过程
+dbms.security.procedures.unrestricted=apoc.*,spatial.*
+dbms.security.procedures.allowlist=apoc.*,spatial.*
+```
+
+配置完成后，重启 Neo4j 服务。
+
+### 3. 克隆并安装依赖子模块
 
 ```bash
 # 克隆 llmjson 子模块
@@ -67,7 +103,7 @@ cd ..
 # pip install -r requirements.txt
 ```
 
-### 3. 配置 API
+### 4. 配置 API
 
 复制配置文件模板并设置 DeepSeek API 密钥：
 
@@ -89,7 +125,7 @@ cp config.example.json config.json
 
 > **⚠️ 安全提示**: `config.json` 包含敏感信息（API 密钥），已在 `.gitignore` 中排除，请勿将其提交到版本控制系统。
 
-### 4. 运行完整流水线
+### 5. 运行完整流水线
 
 ```bash
 python run_pipeline.py
@@ -202,9 +238,13 @@ python spatial_data_storage.py
 
 ## 注意事项
 
-1. **依赖库**: 需要手动克隆 `llmjson` 和 `json2graph-for-review` 两个仓库并使用 `pip install -e .` 安装
-2. **首次使用**: 必须先复制 `config.example.json` 为 `config.json` 并配置您的 API 密钥
-3. **数据库**: 确保已安装 Neo4j 数据库并启动服务
+1. **Neo4j 配置**: 
+   - 必须安装 Neo4j 数据库（版本 4.x 或 5.x）
+   - 必需插件：**APOC** 和 **Neo4j Spatial**
+   - 需在 `neo4j.conf` 中配置启用 APOC 和 Spatial 过程
+   - 执行流水线前确保 Neo4j 服务正在运行
+2. **依赖库**: 需要手动克隆 `llmjson` 和 `json2graph-for-review` 两个仓库并使用 `pip install -e .` 安装
+3. **首次使用**: 必须先复制 `config.example.json` 为 `config.json` 并配置您的 API 密钥
 4. **API 额度**: API 密钥需要有足够的调用额度
 5. **安全**: `config.json` 包含敏感信息，已在 `.gitignore` 中排除，请勿提交到版本控制
 6. **目录**: `llmjson/` 和 `json2graph-for-review/` 目录已在 `.gitignore` 中排除

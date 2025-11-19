@@ -50,7 +50,41 @@ git clone https://github.com/lihao77/textToGraph.git
 cd textToGraph
 ```
 
-### 2. Clone and Install Dependency Modules
+### 2. Install Neo4j Database
+
+#### Install Neo4j
+
+Download and install Neo4j Community Edition or Enterprise Edition from [Neo4j Download Center](https://neo4j.com/download/).
+
+**Recommended Version**: Neo4j 4.x or 5.x
+
+#### Install Required Plugins
+
+This project requires the following Neo4j plugins:
+
+1. **APOC (Awesome Procedures on Cypher)**
+   - Provides extended procedures and functions for Neo4j
+   - Download: [APOC Releases](https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases)
+   - Installation: Place the `apoc-*.jar` file into the `plugins/` folder of your Neo4j installation directory
+
+2. **Neo4j Spatial**
+   - Provides spatial data support for geographic information
+   - Download: [Neo4j Spatial Releases](https://github.com/neo4j-contrib/spatial/releases)
+   - Installation: Place the `neo4j-spatial-*.jar` file into the `plugins/` folder of your Neo4j installation directory
+
+#### Configure Neo4j
+
+Edit the `neo4j.conf` file to enable APOC and Spatial:
+
+```
+# Uncomment to allow APOC and Spatial procedures
+dbms.security.procedures.unrestricted=apoc.*,spatial.*
+dbms.security.procedures.allowlist=apoc.*,spatial.*
+```
+
+After configuration, restart the Neo4j service.
+
+### 3. Clone and Install Dependency Modules
 
 ```bash
 # Clone llmjson module
@@ -69,7 +103,7 @@ cd ..
 # pip install -r requirements.txt
 ```
 
-### 3. Configure API
+### 4. Configure API
 
 Copy the configuration template and set your DeepSeek API key:
 
@@ -91,7 +125,7 @@ Then edit `config.json` file and replace `your-api-key-here` with your actual AP
 
 > **⚠️ Security Notice**: `config.json` contains sensitive information (API key) and is excluded in `.gitignore`. Do not commit it to version control.
 
-### 4. Run Complete Pipeline
+### 5. Run Complete Pipeline
 
 ```bash
 python run_pipeline.py
@@ -204,9 +238,13 @@ Complete configuration file example:
 
 ## Important Notes
 
-1. **Dependencies**: Need to manually clone `llmjson` and `json2graph-for-review` repositories and install with `pip install -e .`
-2. **First Use**: Must copy `config.example.json` to `config.json` and configure your API key
-3. **Database**: Ensure Neo4j database is installed and running
+1. **Neo4j Configuration**: 
+   - Must install Neo4j database (version 4.x or 5.x)
+   - Required plugins: **APOC** and **Neo4j Spatial**
+   - Need to configure and enable APOC and Spatial procedures in `neo4j.conf`
+   - Ensure Neo4j service is running before executing the pipeline
+2. **Dependencies**: Need to manually clone `llmjson` and `json2graph-for-review` repositories and install with `pip install -e .`
+3. **First Use**: Must copy `config.example.json` to `config.json` and configure your API key
 4. **API Quota**: API key needs sufficient call quota
 5. **Security**: `config.json` contains sensitive information and is excluded in `.gitignore`, do not commit to version control
 6. **Directories**: `llmjson/` and `json2graph-for-review/` directories are excluded in `.gitignore`
